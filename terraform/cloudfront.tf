@@ -13,7 +13,10 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
 }
 
 resource "aws_cloudfront_distribution" "site" {
-  enabled             = true
+  # Die Seite ist abgeschaltet: die Distribution bleibt mit Zertifikat,
+  # Aliases und DNS bestehen, liefert aber nichts mehr aus. Zum
+  # Wiederanschalten hier auf true setzen und nach main mergen.
+  enabled             = false
   is_ipv6_enabled     = true
   comment             = var.project_name
   default_root_object = "index.html"
